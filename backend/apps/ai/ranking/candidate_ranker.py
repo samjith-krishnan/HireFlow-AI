@@ -1,5 +1,3 @@
-from apps.ai.ranking.candidate_ranker import CandidateRanker
-
 
 class CandidateRanker:
 

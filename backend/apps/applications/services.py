@@ -5,6 +5,9 @@ from rest_framework.exceptions import ValidationError
 from apps.candidates.services import CandidateService
 from .selectors import ApplicationSelector
 from apps.ai.services import ResumeParserService
+from apps.ai.tasks import process_application_resume
+
+
 class ApplicationService:
 
     @staticmethod
