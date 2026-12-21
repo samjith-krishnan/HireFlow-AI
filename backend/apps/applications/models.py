@@ -4,6 +4,7 @@ from apps.common.models import BaseModel
 from apps.common.choices import (
     ApplicationStatus,
     ApplicationSource,
+    AIProcessingStatus
 )
 
 
@@ -71,6 +72,12 @@ class Application(BaseModel):
 
     notes = models.TextField(
         blank=True,
+    )
+    ai_processing_status = models.CharField(
+        max_length=20,
+        choices=AIProcessingStatus.choices,
+        default=AIProcessingStatus.PENDING,
+        db_index=True,
     )
 
     class Meta:

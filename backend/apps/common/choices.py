@@ -73,3 +73,10 @@ class ApplicationSource(models.TextChoices):
     LINKEDIN = "linkedin", "LinkedIn"
     INDEED = "indeed", "Indeed"
     MANUAL = "manual", "Manual"
+
+
+class AIProcessingStatus(models.TextChoices):
+    PENDING = "pending", "Pending"
+    PROCESSING = "processing", "Processing"
+    COMPLETED = "completed", "Completed"
+    FAILED = "failed", "Failed"
