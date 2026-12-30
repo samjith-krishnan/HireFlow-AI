@@ -26,7 +26,7 @@ def process_application_resume(self, application_id):
             update_fields=["ai_processing_status"]
         )
 
-        # Process resume and calculate AI score
+        # Process resume and calculate score
         ResumeParserService.process_application(
             application
         )
@@ -57,17 +57,16 @@ def process_application_resume(self, application_id):
 
     except Exception as exc:
 
-        try:
-            application = Application.objects.get(
-                id=application_id
-            )
-            application.ai_processing_status = (
-                AIProcessingStatus.FAILED
-            )
-            application.save(
-                update_fields=["ai_processing_status"]
-            )
-        except Application.DoesNotExist:
-            pass
+        # Only mark FAILED after all retries are exhausted
+        if self.request.retries >= self.max_retries:
 
+            Application.objects.filter(
+                id=application_id
+            ).update(
+                ai_processing_status=AIProcessingStatus.FAILED
+            )
+
+            raise
+
+        # Otherwise retry the task
         raise self.retry(exc=exc)
